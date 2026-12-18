@@ -75,6 +75,13 @@
 @media(max-width:360px){#external-link-confirm{padding:18px}}
 @media print{#external-link-confirm{display:none!important}}
 </style>
+<style id="nav55-scroll-style">
+@media (any-pointer: coarse) {
+  main, #external-link-confirm { touch-action: pan-x pinch-zoom; }
+  html { overscroll-behavior-y: none; }
+}
+.nav55-gesture-active { scroll-behavior: auto !important; scroll-snap-type: none !important; overflow-anchor: none; }
+</style>
 </head>
 <body>
   <main id="topo">
@@ -171,51 +178,10 @@
       <a class="site-link" id="aboutLink" href="https://adaocouto.github.io/eu/">Sobre mim</a>
       <a class="site-link" id="appsLink" href="https://adaocouto.github.io/apps/">Meus aplicativos</a>
     </nav>
-    <div class="signature-block"><span class="version-name">1.016.12.16</span></div>
+    <div class="signature-block"><span class="version-name">1.016.12.17</span></div>
     <div class="spacer-3lines" aria-hidden="true"></div>
   </main>
   <script>
-// Shared language preference for the four information pages.
-const siteLanguage = (() => {
-  const storageKey = 'adaocouto-apps-language-v1';
-  const siteOrigin = 'https://adaocouto.github.io';
-  function normalize(value) {
-    switch (String(value || '').toLowerCase()) {
-      case 'en': case 'en-us': return 'en';
-      case 'pt': case 'pt-br': return 'pt';
-      default: return null;
-    }
-  }
-  function initial(entryLanguage) {
-    let query = null, saved = null;
-    try { query = normalize(new URL(location.href).searchParams.get('lang')); } catch (_) {}
-    try { saved = normalize(localStorage.getItem(storageKey)); } catch (_) {}
-    return query || normalize(entryLanguage) || saved || 'pt';
-  }
-  function sync(language) {
-    const code = normalize(language) || 'pt';
-    try { localStorage.setItem(storageKey, code === 'en' ? 'en-US' : 'pt-BR'); } catch (_) {}
-    document.querySelectorAll('a[href]').forEach(link => {
-      let url;
-      try { url = new URL(link.getAttribute('href'), document.baseURI); } catch (_) { return; }
-      if (url.origin !== siteOrigin || !/^\/(?:eu|pp|ts|apps)(?:\/|\.html|\/index\.html)?$/i.test(url.pathname)) return;
-      url.searchParams.set('lang', code);
-      if (link.getAttribute('href') !== url.href) link.setAttribute('href', url.href);
-    });
-  }
-  function updateLocation(language, clearFragment = false, state = history.state) {
-    try {
-      const url = new URL(location.href);
-      url.searchParams.set('lang', normalize(language) || 'pt');
-      if (clearFragment) url.hash = '';
-      if (url.href !== location.href || state !== history.state) {
-        history.replaceState(state, '', url.href);
-      }
-    } catch (_) { /* Storage and history are optional in restricted hosts. */ }
-  }
-  return {initial, sync, updateLocation};
-})();
-
 const translatedUI = {
  pt: {
   title: 'Termos de Serviço',
@@ -299,8 +265,9 @@ function fragmentTarget(hash = location.hash) {
   catch (_) { return null; }
 }
 function saveEntryLanguage(language, clearFragment = false) {
-  siteLanguage.sync(language);
-  siteLanguage.updateLocation(language, clearFragment, {...history.state, legalLanguage: language});
+  try {
+    history.replaceState({...history.state, legalLanguage: language}, '', clearFragment ? location.href.split('#')[0] : location.href);
+  } catch (_) { /* History may be unavailable in a restricted host. */ }
 }
 function focusDestination(target) {
   const destination = target.matches('details.toc') ? target.querySelector(':scope > summary') : target;
@@ -344,9 +311,8 @@ window.addEventListener('hashchange', () => {
 window.addEventListener('popstate', () => {
   // Fragment entries are handled by hashchange; bare entries retain their language.
   if (!location.hash) {
-    const language = siteLanguage.initial(history.state?.legalLanguage);
+    const language = history.state?.legalLanguage === 'en' ? 'en' : 'pt';
     if (language !== currentLanguage()) setLanguage(language, true);
-    saveEntryLanguage(language);
     const active = document.activeElement;
     if (active?.closest('.language-content:not(.active)')) {
       document.getElementById('pageTitle').setAttribute('tabindex','-1');
@@ -354,10 +320,9 @@ window.addEventListener('popstate', () => {
     }
   }
 });
-// A language-specific section remains an explicit content destination.
-if (fragmentTarget()?.closest('.language-content')) navigateToFragment({align:true});
+if (location.hash) navigateToFragment({align:true});
 else {
-  setLanguage(siteLanguage.initial(history.state?.legalLanguage), true);
+  if (history.state?.legalLanguage === 'en') setLanguage('en', true);
   saveEntryLanguage(currentLanguage());
 }
 
@@ -371,6 +336,63 @@ window.addEventListener('afterprint',()=>{
  printIndexStates.forEach(({index,open})=>{index.open=open;});
  printIndexStates=[];
 });
+</script>
+<script id="site-language-rev51">
+// REV51: Canonical language propagation only for this publisher's own HTML pages.
+(() => {
+  const storageKey = 'adaocouto-apps-language-v1';
+  const siteOrigin = 'https://adaocouto.github.io';
+  const ownPaths = /^\/(?:eu|pp|ts|apps|cdab|paraped|hvneo|hviso|planoc|apgar|ballard|glasgow|preparo|clearance|convlab|hidra)(?:\/|\.html|\/index\.html)?$/i;
+  const valid = value => value === 'pt' || value === 'pt-BR' ? 'pt-BR' : value === 'en' || value === 'en-US' ? 'en-US' : null;
+  const locale = () => document.documentElement.lang === 'en-US' ? 'en-US' : 'pt-BR';
+  function queryLanguage() {
+    try {
+      const values = new URL(location.href).searchParams.getAll('lang');
+      return values.length === 1 ? valid(values[0]) : null;
+    } catch (_) { return null; }
+  }
+  function savedLanguage() {
+    try { return valid(localStorage.getItem(storageKey)); } catch (_) { return null; }
+  }
+  function updateLinks(language) {
+    document.querySelectorAll('a[href]').forEach(link => {
+      let url;
+      try { url = new URL(link.getAttribute('href'), document.baseURI); } catch (_) { return; }
+      if (url.origin !== siteOrigin || !ownPaths.test(url.pathname)) return;
+      url.searchParams.set('lang', language);
+      if (link.getAttribute('href') !== url.href) link.setAttribute('href', url.href);
+    });
+  }
+  function remember(language) {
+    try { localStorage.setItem(storageKey, language); } catch (_) {}
+    updateLinks(language);
+  }
+  function updateURL(language) {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    } catch (_) {}
+  }
+  // Preserve the existing translation engine and its focus/scrolling behavior.
+  const original = window.setLanguage;
+  if (typeof original !== 'function') return;
+  window.setLanguage = function(language, ...args) {
+    const normalized = language === 'en' || language === 'en-US' ? 'en' : 'pt';
+    const result = original.call(this, normalized, ...args);
+    const active = locale();
+    remember(active);
+    updateURL(active);
+    return result;
+  };
+  const entry = queryLanguage() || savedLanguage();
+  if (entry) window.setLanguage(entry === 'en-US' ? 'en' : 'pt', true);
+  else remember(locale());
+  // Links added by the existing page scripts are covered as well.
+  new MutationObserver(records => {
+    if (records.some(record => record.addedNodes.length)) updateLinks(locale());
+  }).observe(document.documentElement, {childList:true, subtree:true});
+})();
 </script>
 <dialog id="external-link-confirm" aria-labelledby="external-confirm-message">
   <p id="external-confirm-message">Este link abrirá uma página externa. Deseja prosseguir?</p>
@@ -481,6 +503,107 @@ window.addEventListener('afterprint',()=>{
   }, true);
   document.addEventListener('click', intercept, true);
   document.addEventListener('auxclick', intercept, true);
+})();
+</script>
+<script id="nav55-continuous-scroll">
+(function(){
+  'use strict';
+  const threshold=8, ratio=1.25, reverse=12, idle=80, edge=24, eps=2;
+  const speed=680, reducedSpeed=340;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let gesture=null, frame=null;
+  const limit=el=>Math.max(0,el.scrollHeight-el.clientHeight);
+  const clamp=(n,el)=>Math.max(0,Math.min(limit(el),n));
+  const stopFrame=()=>{if(frame!==null)cancelAnimationFrame(frame);frame=null;};
+  function stop(){
+    stopFrame();
+    gesture?.owner.classList.remove('nav55-gesture-active');
+    gesture=null;
+  }
+  function scrollOwner(origin){
+    const root=document.scrollingElement;
+    const modal=origin.closest('dialog[open]');
+    for(let el=origin;el&&el!==root;el=el.parentElement){
+      if(el===document.body&&root!==el)continue; // The viewport owns document scrolling.
+      const css=getComputedStyle(el);
+      if(/auto|scroll/.test(css.overflowX)&&el.scrollWidth>el.clientWidth+eps)return null;
+      if(/auto|scroll/.test(css.overflowY)&&limit(el)>0)return el;
+      if(el===modal)return null;
+    }
+    return modal?null:root;
+  }
+  function valid(g){
+    return g.origin.isConnected&&g.owner.isConnected&&g.origin.getClientRects().length>0&&
+      !g.origin.closest('[hidden],[inert]')&&
+      !Array.from(document.querySelectorAll('dialog[open]')).some(modal=>!modal.contains(g.origin));
+  }
+  function write(g,delta){
+    if(Math.abs(g.owner.scrollTop-g.position)>eps)g.position=g.owner.scrollTop;
+    g.position=clamp(g.position+delta,g.owner);
+    g.owner.scrollTo({top:g.position,behavior:'instant'});
+  }
+  function canContinue(g){return g.direction>0?g.position<limit(g.owner):g.position>0;}
+  function schedule(g){
+    if(gesture!==g||frame!==null||!canContinue(g))return;
+    frame=requestAnimationFrame(now=>{
+      frame=null;
+      if(gesture!==g||!valid(g)){stop();return;}
+      if(now-g.lastMove<idle){g.lastFrame=now;schedule(g);return;}
+      const elapsed=Math.max(0,Math.min(32,now-Math.max(g.lastFrame,g.lastMove+idle)));
+      g.lastFrame=now;
+      write(g,g.direction*(reduced.matches?reducedSpeed:speed)*elapsed/1000);
+      schedule(g);
+    });
+  }
+  document.addEventListener('touchstart',event=>{
+    stop();
+    if(event.touches.length!==1||!(event.target instanceof Element))return;
+    if(event.target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-independent-horizontal-scroll]')||String(window.getSelection()||''))return;
+    const t=event.touches[0];
+    if(t.clientX<=edge||t.clientX>=window.innerWidth-edge)return;
+    const owner=scrollOwner(event.target);
+    if(!owner||limit(owner)<=0)return;
+    gesture={origin:event.target,owner,id:t.identifier,x:t.clientX,y:t.clientY,
+      extreme:t.clientY,applied:t.clientY,direction:0,recognized:false,position:owner.scrollTop,lastMove:0,lastFrame:0};
+  },{passive:true});
+  document.addEventListener('touchmove',event=>{
+    const g=gesture;
+    if(!g||event.touches.length!==1||!valid(g)){stop();return;}
+    const t=event.touches[0];if(t.identifier!==g.id){stop();return;}
+    const dy=t.clientY-g.y,dx=t.clientX-g.x;
+    if(!g.recognized){
+      if(Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*ratio){stop();return;}
+      if(Math.abs(dy)<threshold||Math.abs(dy)<Math.abs(dx)*ratio)return;
+      if(!event.cancelable){stop();return;}
+      g.recognized=true;g.direction=dy<0?1:-1;
+      g.owner.classList.add('nav55-gesture-active');
+      // Freeze any explicit smooth scroll at the exact current position.
+      g.owner.scrollTo({top:g.owner.scrollTop,behavior:'instant'});
+      g.position=g.owner.scrollTop;
+    }
+    if(!event.cancelable){stop();return;}
+    event.preventDefault();
+    stopFrame();g.lastMove=g.lastFrame=performance.now();
+    const retreat=g.direction*(t.clientY-g.extreme);
+    if(retreat>=reverse){g.direction=-g.direction;g.applied=g.extreme;}
+    else if(retreat>0){schedule(g);return;}
+    const delta=g.applied-t.clientY;
+    g.applied=g.extreme=t.clientY;
+    write(g,delta);schedule(g);
+  },{passive:false});
+  document.addEventListener('touchend',event=>{
+    const recognized=gesture?.recognized;
+    stop();
+    if(recognized&&event.cancelable)event.preventDefault();
+  },{passive:false});
+  document.addEventListener('touchcancel',stop,{passive:true});
+  for(const name of ['click','keydown','wheel','change','toggle'])document.addEventListener(name,stop,{capture:true,passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  window.addEventListener('pagehide',stop);
+  window.addEventListener('blur',stop);
+  window.addEventListener('resize',stop);
+  // A hidden slide or closed dialog must immediately release its own scroll.
+  new MutationObserver(()=>{if(gesture&&!valid(gesture))stop();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open','inert']});
 })();
 </script>
 </body>
