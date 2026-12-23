@@ -81,6 +81,16 @@
   html { overscroll-behavior-y: none; }
 }
 .nav55-gesture-active { scroll-behavior: auto !important; scroll-snap-type: none !important; overflow-anchor: none; }
+
+:root { --nav-ref01-safe-left: env(safe-area-inset-left, 0px); --nav-ref01-safe-right: env(safe-area-inset-right, 0px); }
+@media (any-pointer: coarse) {
+  .nav-ref01-horizontal { touch-action: pan-y pinch-zoom; }
+  main.nav-ref01-horizontal, .deck .slide.nav-ref01-horizontal, #external-link-confirm.nav-ref01-horizontal { touch-action: pinch-zoom; }
+}
+
+@media (any-pointer: coarse) {
+  body :where(div,section,article,header,footer,nav,details,summary,p,h1,h2,h3,h4,ol,ul,li,label,button,pre,a):not(:is(.table-wrap,[data-independent-horizontal-scroll],[contenteditable]:not([contenteditable="false"]))):not(:is(.table-wrap,[data-independent-horizontal-scroll],[contenteditable]:not([contenteditable="false"])) *):not(:has(input,textarea,select,[contenteditable]:not([contenteditable="false"]),.table-wrap,[data-independent-horizontal-scroll])):not(.nav-ref01-horizontal) {touch-action:pan-x pinch-zoom;}
+}
 </style>
 </head>
 <body>
@@ -89,7 +99,7 @@
       <button class="lang-button active" type="button" onclick="setLanguage('pt')" aria-pressed="true" data-language="pt-BR" aria-label="Português"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path fill="#009B3A" d="M0 0h20v14H0z"/><path fill="#FFDF00" d="M1.7 7 10 1.7 18.3 7 10 12.3Z"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path fill="#fff" d="M6.6 6.1Q10.2 5.7 13.4 8.2L13.1 8.9Q10 6.4 6.5 6.8Z"/><polygon fill="#fff" points="10.000,9.070 10.040,9.194 10.171,9.194 10.065,9.271 10.106,9.396 10.000,9.319 9.894,9.396 9.935,9.271 9.829,9.194 9.960,9.194"/><polygon fill="#fff" points="7.400,7.150 7.434,7.254 7.543,7.254 7.454,7.318 7.488,7.421 7.400,7.357 7.312,7.421 7.346,7.318 7.257,7.254 7.366,7.254"/><polygon fill="#fff" points="8.100,8.080 8.127,8.163 8.214,8.163 8.144,8.214 8.171,8.297 8.100,8.246 8.029,8.297 8.056,8.214 7.986,8.163 8.073,8.163"/><polygon fill="#fff" points="8.600,8.870 8.629,8.960 8.724,8.960 8.647,9.015 8.676,9.105 8.600,9.050 8.524,9.105 8.553,9.015 8.476,8.960 8.571,8.960"/><polygon fill="#fff" points="9.300,8.270 9.329,8.360 9.424,8.360 9.347,8.415 9.376,8.505 9.300,8.450 9.224,8.505 9.253,8.415 9.176,8.360 9.271,8.360"/><polygon fill="#fff" points="10.600,8.370 10.629,8.460 10.724,8.460 10.647,8.515 10.676,8.605 10.600,8.550 10.524,8.605 10.553,8.515 10.476,8.460 10.571,8.460"/><polygon fill="#fff" points="11.500,8.580 11.527,8.663 11.614,8.663 11.544,8.714 11.571,8.797 11.500,8.746 11.429,8.797 11.456,8.714 11.386,8.663 11.473,8.663"/><polygon fill="#fff" points="12.400,7.740 12.436,7.851 12.552,7.851 12.458,7.919 12.494,8.029 12.400,7.961 12.306,8.029 12.342,7.919 12.248,7.851 12.364,7.851"/><polygon fill="#fff" points="11.800,8.980 11.827,9.063 11.914,9.063 11.844,9.114 11.871,9.197 11.800,9.146 11.729,9.197 11.756,9.114 11.686,9.063 11.773,9.063"/><polygon fill="#fff" points="12.700,6.970 12.729,7.060 12.824,7.060 12.747,7.115 12.776,7.205 12.700,7.150 12.624,7.205 12.653,7.115 12.576,7.060 12.671,7.060"/><polygon fill="#fff" points="10.300,7.670 10.329,7.760 10.424,7.760 10.347,7.815 10.376,7.905 10.300,7.850 10.224,7.905 10.253,7.815 10.176,7.760 10.271,7.760"/><polygon fill="#fff" points="11.700,5.270 11.729,5.360 11.824,5.360 11.747,5.415 11.776,5.505 11.700,5.450 11.624,5.505 11.653,5.415 11.576,5.360 11.671,5.360"/></svg></button>
       <button class="lang-button" type="button" onclick="setLanguage('en')" aria-pressed="false" data-language="en-US" aria-label="Inglês"><svg viewBox="0 0 190 100" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h190v100H0z"/><rect x="0" y="0.00000" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="15.38462" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="30.76923" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="46.15385" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="61.53846" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="76.92308" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="92.30769" width="190" height="7.69231" fill="#B31942"/><path fill="#0A3161" d="M0 0h76v53.846H0z"/><polygon fill="#fff" points="6.333,2.885 6.895,4.612 8.711,4.612 7.242,5.680 7.803,7.407 6.333,6.340 4.864,7.407 5.425,5.680 3.956,4.612 5.772,4.612"/><polygon fill="#fff" points="19.000,2.885 19.561,4.612 21.378,4.612 19.908,5.680 20.469,7.407 19.000,6.340 17.531,7.407 18.092,5.680 16.622,4.612 18.439,4.612"/><polygon fill="#fff" points="31.667,2.885 32.228,4.612 34.044,4.612 32.575,5.680 33.136,7.407 31.667,6.340 30.197,7.407 30.758,5.680 29.289,4.612 31.105,4.612"/><polygon fill="#fff" points="44.333,2.885 44.895,4.612 46.711,4.612 45.242,5.680 45.803,7.407 44.333,6.340 42.864,7.407 43.425,5.680 41.956,4.612 43.772,4.612"/><polygon fill="#fff" points="57.000,2.885 57.561,4.612 59.378,4.612 57.908,5.680 58.469,7.407 57.000,6.340 55.531,7.407 56.092,5.680 54.622,4.612 56.439,4.612"/><polygon fill="#fff" points="69.667,2.885 70.228,4.612 72.044,4.612 70.575,5.680 71.136,7.407 69.667,6.340 68.197,7.407 68.758,5.680 67.289,4.612 69.105,4.612"/><polygon fill="#fff" points="12.667,8.269 13.228,9.997 15.044,9.997 13.575,11.064 14.136,12.792 12.667,11.724 11.197,12.792 11.758,11.064 10.289,9.997 12.105,9.997"/><polygon fill="#fff" points="25.333,8.269 25.895,9.997 27.711,9.997 26.242,11.064 26.803,12.792 25.333,11.724 23.864,12.792 24.425,11.064 22.956,9.997 24.772,9.997"/><polygon fill="#fff" points="38.000,8.269 38.561,9.997 40.378,9.997 38.908,11.064 39.469,12.792 38.000,11.724 36.531,12.792 37.092,11.064 35.622,9.997 37.439,9.997"/><polygon fill="#fff" points="50.667,8.269 51.228,9.997 53.044,9.997 51.575,11.064 52.136,12.792 50.667,11.724 49.197,12.792 49.758,11.064 48.289,9.997 50.105,9.997"/><polygon fill="#fff" points="63.333,8.269 63.895,9.997 65.711,9.997 64.242,11.064 64.803,12.792 63.333,11.724 61.864,12.792 62.425,11.064 60.956,9.997 62.772,9.997"/><polygon fill="#fff" points="6.333,13.654 6.895,15.381 8.711,15.381 7.242,16.449 7.803,18.176 6.333,17.109 4.864,18.176 5.425,16.449 3.956,15.381 5.772,15.381"/><polygon fill="#fff" points="19.000,13.654 19.561,15.381 21.378,15.381 19.908,16.449 20.469,18.176 19.000,17.109 17.531,18.176 18.092,16.449 16.622,15.381 18.439,15.381"/><polygon fill="#fff" points="31.667,13.654 32.228,15.381 34.044,15.381 32.575,16.449 33.136,18.176 31.667,17.109 30.197,18.176 30.758,16.449 29.289,15.381 31.105,15.381"/><polygon fill="#fff" points="44.333,13.654 44.895,15.381 46.711,15.381 45.242,16.449 45.803,18.176 44.333,17.109 42.864,18.176 43.425,16.449 41.956,15.381 43.772,15.381"/><polygon fill="#fff" points="57.000,13.654 57.561,15.381 59.378,15.381 57.908,16.449 58.469,18.176 57.000,17.109 55.531,18.176 56.092,16.449 54.622,15.381 56.439,15.381"/><polygon fill="#fff" points="69.667,13.654 70.228,15.381 72.044,15.381 70.575,16.449 71.136,18.176 69.667,17.109 68.197,18.176 68.758,16.449 67.289,15.381 69.105,15.381"/><polygon fill="#fff" points="12.667,19.038 13.228,20.766 15.044,20.766 13.575,21.834 14.136,23.561 12.667,22.493 11.197,23.561 11.758,21.834 10.289,20.766 12.105,20.766"/><polygon fill="#fff" points="25.333,19.038 25.895,20.766 27.711,20.766 26.242,21.834 26.803,23.561 25.333,22.493 23.864,23.561 24.425,21.834 22.956,20.766 24.772,20.766"/><polygon fill="#fff" points="38.000,19.038 38.561,20.766 40.378,20.766 38.908,21.834 39.469,23.561 38.000,22.493 36.531,23.561 37.092,21.834 35.622,20.766 37.439,20.766"/><polygon fill="#fff" points="50.667,19.038 51.228,20.766 53.044,20.766 51.575,21.834 52.136,23.561 50.667,22.493 49.197,23.561 49.758,21.834 48.289,20.766 50.105,20.766"/><polygon fill="#fff" points="63.333,19.038 63.895,20.766 65.711,20.766 64.242,21.834 64.803,23.561 63.333,22.493 61.864,23.561 62.425,21.834 60.956,20.766 62.772,20.766"/><polygon fill="#fff" points="6.333,24.423 6.895,26.150 8.711,26.150 7.242,27.218 7.803,28.946 6.333,27.878 4.864,28.946 5.425,27.218 3.956,26.150 5.772,26.150"/><polygon fill="#fff" points="19.000,24.423 19.561,26.150 21.378,26.150 19.908,27.218 20.469,28.946 19.000,27.878 17.531,28.946 18.092,27.218 16.622,26.150 18.439,26.150"/><polygon fill="#fff" points="31.667,24.423 32.228,26.150 34.044,26.150 32.575,27.218 33.136,28.946 31.667,27.878 30.197,28.946 30.758,27.218 29.289,26.150 31.105,26.150"/><polygon fill="#fff" points="44.333,24.423 44.895,26.150 46.711,26.150 45.242,27.218 45.803,28.946 44.333,27.878 42.864,28.946 43.425,27.218 41.956,26.150 43.772,26.150"/><polygon fill="#fff" points="57.000,24.423 57.561,26.150 59.378,26.150 57.908,27.218 58.469,28.946 57.000,27.878 55.531,28.946 56.092,27.218 54.622,26.150 56.439,26.150"/><polygon fill="#fff" points="69.667,24.423 70.228,26.150 72.044,26.150 70.575,27.218 71.136,28.946 69.667,27.878 68.197,28.946 68.758,27.218 67.289,26.150 69.105,26.150"/><polygon fill="#fff" points="12.667,29.808 13.228,31.535 15.044,31.535 13.575,32.603 14.136,34.330 12.667,33.263 11.197,34.330 11.758,32.603 10.289,31.535 12.105,31.535"/><polygon fill="#fff" points="25.333,29.808 25.895,31.535 27.711,31.535 26.242,32.603 26.803,34.330 25.333,33.263 23.864,34.330 24.425,32.603 22.956,31.535 24.772,31.535"/><polygon fill="#fff" points="38.000,29.808 38.561,31.535 40.378,31.535 38.908,32.603 39.469,34.330 38.000,33.263 36.531,34.330 37.092,32.603 35.622,31.535 37.439,31.535"/><polygon fill="#fff" points="50.667,29.808 51.228,31.535 53.044,31.535 51.575,32.603 52.136,34.330 50.667,33.263 49.197,34.330 49.758,32.603 48.289,31.535 50.105,31.535"/><polygon fill="#fff" points="63.333,29.808 63.895,31.535 65.711,31.535 64.242,32.603 64.803,34.330 63.333,33.263 61.864,34.330 62.425,32.603 60.956,31.535 62.772,31.535"/><polygon fill="#fff" points="6.333,35.192 6.895,36.920 8.711,36.920 7.242,37.987 7.803,39.715 6.333,38.647 4.864,39.715 5.425,37.987 3.956,36.920 5.772,36.920"/><polygon fill="#fff" points="19.000,35.192 19.561,36.920 21.378,36.920 19.908,37.987 20.469,39.715 19.000,38.647 17.531,39.715 18.092,37.987 16.622,36.920 18.439,36.920"/><polygon fill="#fff" points="31.667,35.192 32.228,36.920 34.044,36.920 32.575,37.987 33.136,39.715 31.667,38.647 30.197,39.715 30.758,37.987 29.289,36.920 31.105,36.920"/><polygon fill="#fff" points="44.333,35.192 44.895,36.920 46.711,36.920 45.242,37.987 45.803,39.715 44.333,38.647 42.864,39.715 43.425,37.987 41.956,36.920 43.772,36.920"/><polygon fill="#fff" points="57.000,35.192 57.561,36.920 59.378,36.920 57.908,37.987 58.469,39.715 57.000,38.647 55.531,39.715 56.092,37.987 54.622,36.920 56.439,36.920"/><polygon fill="#fff" points="69.667,35.192 70.228,36.920 72.044,36.920 70.575,37.987 71.136,39.715 69.667,38.647 68.197,39.715 68.758,37.987 67.289,36.920 69.105,36.920"/><polygon fill="#fff" points="12.667,40.577 13.228,42.304 15.044,42.304 13.575,43.372 14.136,45.099 12.667,44.032 11.197,45.099 11.758,43.372 10.289,42.304 12.105,42.304"/><polygon fill="#fff" points="25.333,40.577 25.895,42.304 27.711,42.304 26.242,43.372 26.803,45.099 25.333,44.032 23.864,45.099 24.425,43.372 22.956,42.304 24.772,42.304"/><polygon fill="#fff" points="38.000,40.577 38.561,42.304 40.378,42.304 38.908,43.372 39.469,45.099 38.000,44.032 36.531,45.099 37.092,43.372 35.622,42.304 37.439,42.304"/><polygon fill="#fff" points="50.667,40.577 51.228,42.304 53.044,42.304 51.575,43.372 52.136,45.099 50.667,44.032 49.197,45.099 49.758,43.372 48.289,42.304 50.105,42.304"/><polygon fill="#fff" points="63.333,40.577 63.895,42.304 65.711,42.304 64.242,43.372 64.803,45.099 63.333,44.032 61.864,45.099 62.425,43.372 60.956,42.304 62.772,42.304"/><polygon fill="#fff" points="6.333,45.961 6.895,47.689 8.711,47.689 7.242,48.757 7.803,50.484 6.333,49.416 4.864,50.484 5.425,48.757 3.956,47.689 5.772,47.689"/><polygon fill="#fff" points="19.000,45.961 19.561,47.689 21.378,47.689 19.908,48.757 20.469,50.484 19.000,49.416 17.531,50.484 18.092,48.757 16.622,47.689 18.439,47.689"/><polygon fill="#fff" points="31.667,45.961 32.228,47.689 34.044,47.689 32.575,48.757 33.136,50.484 31.667,49.416 30.197,50.484 30.758,48.757 29.289,47.689 31.105,47.689"/><polygon fill="#fff" points="44.333,45.961 44.895,47.689 46.711,47.689 45.242,48.757 45.803,50.484 44.333,49.416 42.864,50.484 43.425,48.757 41.956,47.689 43.772,47.689"/><polygon fill="#fff" points="57.000,45.961 57.561,47.689 59.378,47.689 57.908,48.757 58.469,50.484 57.000,49.416 55.531,50.484 56.092,48.757 54.622,47.689 56.439,47.689"/><polygon fill="#fff" points="69.667,45.961 70.228,47.689 72.044,47.689 70.575,48.757 71.136,50.484 69.667,49.416 68.197,50.484 68.758,48.757 67.289,47.689 69.105,47.689"/></svg></button>
     </div>
-    <header><h1 id="pageTitle">Termos de Serviço</h1><p id="headerUpdated">Última atualização: 16 de dezembro de 2026</p></header>
+    <header><h1 id="pageTitle">Termos de Serviço</h1><p id="headerUpdated">Última atualização: 22 de dezembro de 2026</p></header>
     <div id="content-pt" class="language-content active" lang="pt-BR">
 <details class="toc" id="pt-indice"><summary><h2>Índice</h2></summary><nav aria-label="Índice"><ol>
 <li><a href="#pt-1">Identificação, alcance e aceitação</a></li>
@@ -172,20 +182,20 @@
 </div>
     <p class="rodape"><span id="footerTitle">Termos de Serviço</span><br>
       <span id="footerPublisher">Aplicativos publicados por Adão Luiz Lopes Couto</span><br>
-      <span id="footerUpdated">Última atualização: 16 de dezembro de 2026</span></p>
+      <span id="footerUpdated">Última atualização: 22 de dezembro de 2026</span></p>
     <nav class="site-links" id="footerNav" aria-label="Informações e Termos de Serviço">
       <a class="site-link site-link-wide" id="privacyLink" href="https://adaocouto.github.io/pp/">Política de Privacidade</a>
       <a class="site-link" id="aboutLink" href="https://adaocouto.github.io/eu/">Sobre mim</a>
       <a class="site-link" id="appsLink" href="https://adaocouto.github.io/apps/">Meus aplicativos</a>
     </nav>
-    <div class="signature-block"><span class="version-name">1.016.12.17</span></div>
+    <div class="signature-block"><span class="version-name">1.016.12.22</span></div>
     <div class="spacer-3lines" aria-hidden="true"></div>
   </main>
   <script>
 const translatedUI = {
  pt: {
   title: 'Termos de Serviço',
-  updated: 'Última atualização: 16 de dezembro de 2026',
+  updated: 'Última atualização: 22 de dezembro de 2026',
   language: 'Idioma:',
   publisher: 'Aplicativos publicados por Adão Luiz Lopes Couto',
   about: 'Sobre mim', apps: 'Meus aplicativos', privacy:'Política de Privacidade',
@@ -194,7 +204,7 @@ const translatedUI = {
  },
  en: {
   title: 'Terms of Service',
-  updated: 'Last updated: December 16, 2026',
+  updated: 'Last updated: December 22, 2026',
   language: 'Language:',
   publisher: 'Applications published by Adão Luiz Lopes Couto',
   about:'About me', apps:'My applications', privacy:'Privacy Policy',
@@ -507,103 +517,267 @@ window.addEventListener('afterprint',()=>{
 </script>
 <script id="nav55-continuous-scroll">
 (function(){
-  'use strict';
-  const threshold=8, ratio=1.25, reverse=12, idle=80, edge=24, eps=2;
-  const speed=680, reducedSpeed=340;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let gesture=null, frame=null;
-  const limit=el=>Math.max(0,el.scrollHeight-el.clientHeight);
-  const clamp=(n,el)=>Math.max(0,Math.min(limit(el),n));
-  const stopFrame=()=>{if(frame!==null)cancelAnimationFrame(frame);frame=null;};
-  function stop(){
-    stopFrame();
-    gesture?.owner.classList.remove('nav55-gesture-active');
-    gesture=null;
+'use strict';
+// PlanoC r54: vertical core transplanted; existing REF01 horizontal lane shares contact and frame.
+const EPS=2,gestureSpeed=840,gestureReducedSpeed=420,gestureThreshold=4,gestureReverse=12,gestureHoldMs=35,gestureHoldCapMs=60,gestureReleaseMs=320,gestureReleaseGain=3.5,gestureReleaseMax=2800;
+
+const horizontalThreshold=24,ratio=1.25,reverse=12,idle=80,edge=24,eps=EPS;
+const horizontalSpeed=420,horizontalReducedSpeed=210;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const xClass='nav-ref01-horizontal',activeClass='nav55-gesture-active';
+let gesture=null,gestureFrame=null,suppress=false,keyboardObservation=null;
+const visible=el=>!!el?.isConnected&&!!el.getClientRects().length&&el.getBoundingClientRect().height>0;
+const editor=el=>!!(el?.isContentEditable||el?.matches('textarea:not([readonly]):not([disabled]),input:not([readonly]):not([disabled]):not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=hidden]):not([type=image])'));
+const view=()=>({height:window.visualViewport?.height||innerHeight,width:window.visualViewport?.width||innerWidth,scale:window.visualViewport?.scale||1,offset:window.visualViewport?.offsetTop||0});
+const same=(a,b)=>!!a&&Math.abs(a.width-b.width)<=EPS&&a.scale===b.scale;
+function observeKeyboard(field,related){if(!editor(field)){keyboardObservation=null;return;}const v=view(),o=keyboardObservation;const carry=same(o,v)&&(o.field===field||editor(related)||o.height-v.height>=100);keyboardObservation={...v,field,height:carry?Math.max(o.height,v.height):v.height};}
+function keyboardOpen(){if(!editor(document.activeElement))return false;if(navigator.virtualKeyboard?.boundingRect?.height>0)return true;const v=view();return same(keyboardObservation,v)&&keyboardObservation.height-v.height>=100;}
+document.addEventListener('focus',e=>{if(editor(e.target))observeKeyboard(e.target,e.relatedTarget);},true);
+
+function stop(){if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;gesture?.owner?.classList.remove(activeClass);gesture=null;}
+function cancelNavigation(){
+  window.scrollTo({top:window.scrollY,left:window.scrollX,behavior:'instant'});
+  if(gesture?.owner&&gesture.owner!==document.scrollingElement)gesture.owner.scrollTo({top:gesture.owner.scrollTop,left:gesture.owner.scrollLeft,behavior:'instant'});
+}
+  const marked=new Set();
+  const limit=(el,axis)=>Math.max(0,axis==='x'?el.scrollWidth-el.clientWidth:el.scrollHeight-el.clientHeight);
+  const clamp=(n,el,axis)=>Math.max(0,Math.min(limit(el,axis),n));
+  const rtl=el=>getComputedStyle(el).direction==='rtl';
+  const read=(el,axis)=>axis==='y'?el.scrollTop:(rtl(el)?limit(el,'x')+el.scrollLeft:el.scrollLeft);
+  function place(el,axis,value){
+    const n=clamp(value,el,axis);
+    el.scrollTo(axis==='y'?{top:n,behavior:'instant'}:{left:rtl(el)?n-limit(el,'x'):n,behavior:'instant'});
   }
-  function scrollOwner(origin){
+  function eligibleX(el){
+    if(!el||!el.isConnected||!el.getClientRects().length||limit(el,'x')<=0)return false;
+    const css=getComputedStyle(el);
+    if(el===document.scrollingElement){
+      const bodyCSS=getComputedStyle(document.body);
+      return !/hidden|clip/.test(css.overflowX)&&!/hidden|clip/.test(bodyCSS.overflowX);
+    }
+    return /auto|scroll/.test(css.overflowX);
+  }
+  // Set the native touch policy before contact, and only on real horizontal scrollers.
+  const observed=new Set();
+  const sizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(refreshSurfaces):null;
+  function refreshSurfaces(){
+    const root=document.scrollingElement;
+    const next=new Set(), watch=new Set([root,document.body].filter(Boolean));
+    if(eligibleX(root))next.add(root);
+    document.querySelectorAll('body *').forEach(el=>{
+      if(!(el instanceof HTMLElement)||el.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-independent-horizontal-scroll]'))return;
+      const css=getComputedStyle(el);
+      if(/auto|scroll/.test(css.overflowX)||el.matches('main,.deck .slide,dialog')){
+        watch.add(el);
+        if(eligibleX(el))next.add(el);
+      }
+    });
+    for(const el of marked)if(!next.has(el)){el.classList.remove(xClass);marked.delete(el);}
+    for(const el of next)if(!marked.has(el)){el.classList.add(xClass);marked.add(el);}
+    if(sizeObserver){
+      for(const el of observed)if(!watch.has(el)){sizeObserver.unobserve(el);observed.delete(el);}
+      for(const el of watch)if(!observed.has(el)){sizeObserver.observe(el);observed.add(el);}
+    }
+  }
+  function scrollOwner(origin,axis){
     const root=document.scrollingElement;
     const modal=origin.closest('dialog[open]');
     for(let el=origin;el&&el!==root;el=el.parentElement){
-      if(el===document.body&&root!==el)continue; // The viewport owns document scrolling.
+      if(el===document.body&&root!==el)continue;
       const css=getComputedStyle(el);
-      if(/auto|scroll/.test(css.overflowX)&&el.scrollWidth>el.clientWidth+eps)return null;
-      if(/auto|scroll/.test(css.overflowY)&&limit(el)>0)return el;
+      if(axis==='x'?eligibleX(el):/auto|scroll/.test(css.overflowY)&&limit(el,'y')>0)return el;
       if(el===modal)return null;
     }
-    return modal?null:root;
+    return modal?null:axis==='x'?(eligibleX(root)?root:null):root;
   }
-  function valid(g){
-    return g.origin.isConnected&&g.owner.isConnected&&g.origin.getClientRects().length>0&&
-      !g.origin.closest('[hidden],[inert]')&&
-      !Array.from(document.querySelectorAll('dialog[open]')).some(modal=>!modal.contains(g.origin));
-  }
+const scrollLimit=el=>Math.max(0,el.scrollHeight-el.clientHeight);
+function ownerStillValid(g){return visible(g.origin)&&g.owner.isConnected&&!g.origin.closest('[hidden],[inert],details:not([open]) > :not(summary)')&&(g.owner===document.scrollingElement||visible(g.owner))&&!Array.from(document.querySelectorAll('dialog[open]')).some(modal=>!modal.contains(g.origin));}
+function gestureStep(g,elapsed){
+ if(gesture!==g||g.released||!ownerStillValid(g)||keyboardOpen()){stop();return false;}
+ if(elapsed>0)g.didHold=true;
+ const actual=g.owner.scrollTop;
+ if(Math.abs(actual-g.position)>EPS)g.position=actual;
+ const limit=scrollLimit(g.owner),speed=matchMedia('(prefers-reduced-motion: reduce)').matches?gestureReducedSpeed:gestureSpeed;
+ g.position=Math.max(0,Math.min(limit,g.position+g.direction*speed*elapsed/1000));
+ g.owner.scrollTo({top:g.position,behavior:'instant'});
+ return g.direction>0?g.position<limit:g.position>0;
+}
+function scheduleGesture(g){
+ if(gesture!==g||g.released||gestureFrame!==null||(g.direction>0?g.position>=scrollLimit(g.owner):g.position<=0))return;
+ gestureFrame=requestAnimationFrame(now=>{gestureFrame=null;if(gesture!==g)return;const holdUntil=g.lastMoveTime+g.holdDelay,elapsed=Math.min(32,Math.max(0,now-Math.max(g.lastTime,holdUntil)));g.lastTime=now;if(now<holdUntil){scheduleGesture(g);return;}if(gestureStep(g,elapsed))scheduleGesture(g);});
+}
+// Soltura sem repouso: usa a velocidade do arrasto real, com desaceleração
+// limitada. Se a continuidade em contato já começou, soltar apenas encerra.
+function finishContact(g){
+ if(!g||gesture!==g||g.released)return;
+ const now=performance.now();
+ if(!g.recognized||g.didHold||now-g.lastMoveTime>=g.holdDelay||!g.velocity||!ownerStillValid(g)||keyboardOpen()){stop();return;}
+ if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;
+ g.released=true;g.position=g.owner.scrollTop;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const duration=reduced?gestureReleaseMs*0.65:gestureReleaseMs;
+ const speed=Math.min(gestureReleaseMax,g.velocity*gestureReleaseGain)*(reduced?0.5:1);
+ let elapsed=0,previous=now;
+ function frame(t){
+  gestureFrame=null;
+  if(gesture!==g||!ownerStillValid(g)||keyboardOpen()){stop();return;}
+  const dt=Math.min(32,Math.max(0,t-previous),duration-elapsed),limit=scrollLimit(g.owner);
+  previous=t;
+  if(Math.abs(g.owner.scrollTop-g.position)>EPS)g.position=g.owner.scrollTop;
+  const distance=speed*dt/1000*Math.max(0,1-(elapsed+dt/2)/duration);
+  elapsed+=dt;
+  g.position=Math.max(0,Math.min(limit,g.position+g.direction*distance));
+  g.owner.scrollTo({top:g.position,behavior:'instant'});
+  if(elapsed>=duration||(g.direction>0?g.position>=limit:g.position<=0)){stop();return;}
+  gestureFrame=requestAnimationFrame(frame);
+ }
+ gestureFrame=requestAnimationFrame(frame);
+}
+function handleMotion(g,x,y,event){
+ if(gesture!==g||g.released)return;
+ if(!ownerStillValid(g)||keyboardOpen()){stop();return;}
+ const dy=y-g.y,dx=x-g.x;
+ // Repouso curto. Uma sequência deliberadamente lenta mantém o movimento
+ // proporcional enquanto chegam amostras coerentes, sem impor velocidade mínima.
+ let nextHold=g.holdDelay,nextVelocity=g.velocity;
+ const stepDirection=Math.sign(y-g.sampleY);
+ if(stepDirection){
+  const now=performance.now(),sameDirection=g.sampleTime&&g.sampleDirection===stepDirection;
+  const dt=Math.max(8,now-(g.sampleTime||g.contactTime));
+  const speed=Math.abs(y-g.sampleY)*1000/dt;
+  nextVelocity=sameDirection?g.sampleSpeed*0.35+speed*0.65:speed;
+  nextHold=sameDirection?Math.min(gestureHoldCapMs,Math.max(gestureHoldMs,now-g.sampleTime+12)):gestureHoldMs;
+  g.sampleTime=now;g.sampleY=y;g.sampleDirection=stepDirection;g.sampleSpeed=nextVelocity;
+ }
+ if(!g.recognized){
+  if(Math.abs(dy)<gestureThreshold||Math.abs(dy)<Math.abs(dx)*1.25)return;
+  const selection=window.getSelection();if(selection&&!selection.isCollapsed&&selection.containsNode(g.origin,true)){stop();return;}
+  if(!event.cancelable){stop();return;}
+  event.preventDefault();g.recognized=true;g.direction=dy<0?1:-1;suppress=true;
+  cancelNavigation();const focused=document.activeElement;if(editor(focused))focused.blur();cancelNavigation();
+  g.owner.classList.add(activeClass);g.position=g.owner.scrollTop;
+ }else{
+  if(!event.cancelable){stop();return;}event.preventDefault();
+ }
+ // Cada avanço efetivo, mesmo de 1 px, reinicia o repouso; oscilações
+ // que não avançam a fronteira reconhecida não impedem a continuidade.
+ const retreat=g.direction*(y-g.extremeY);
+ if(g.lastMoveTime&&retreat===0)return;
+ if(retreat>0&&retreat<gestureReverse){
+  if(retreat<=EPS||retreat<=g.retreatPeak)return;
+  g.retreatPeak=retreat;
+  if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;
+  g.velocity=0;g.holdDelay=nextHold;g.lastMoveTime=g.lastTime=performance.now();scheduleGesture(g);return;
+ }
+ if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;
+ g.velocity=nextVelocity;g.holdDelay=nextHold;g.lastMoveTime=g.lastTime=performance.now();
+ if(retreat>=gestureReverse){g.direction=-g.direction;g.lastAppliedY=g.extremeY;}
+ g.retreatPeak=0;
+ const delta=g.lastAppliedY-y;g.lastAppliedY=g.extremeY=y;
+ if(Math.abs(g.owner.scrollTop-g.position)>EPS)g.position=g.owner.scrollTop;
+ g.position=Math.max(0,Math.min(scrollLimit(g.owner),g.position+delta));
+ g.owner.scrollTo({top:g.position,behavior:'instant'});scheduleGesture(g);
+}
   function write(g,delta){
-    if(Math.abs(g.owner.scrollTop-g.position)>eps)g.position=g.owner.scrollTop;
-    g.position=clamp(g.position+delta,g.owner);
-    g.owner.scrollTo({top:g.position,behavior:'instant'});
+    const actual=read(g.owner,g.axis);
+    if(Math.abs(actual-g.position)>eps)g.position=actual;
+    g.position=clamp(g.position+delta,g.owner,g.axis);
+    place(g.owner,g.axis,g.position);
   }
-  function canContinue(g){return g.direction>0?g.position<limit(g.owner):g.position>0;}
+  function canContinue(g){return g.direction>0?g.position<limit(g.owner,g.axis):g.position>0;}
   function schedule(g){
-    if(gesture!==g||frame!==null||!canContinue(g))return;
-    frame=requestAnimationFrame(now=>{
-      frame=null;
-      if(gesture!==g||!valid(g)){stop();return;}
+    if(gesture!==g||gestureFrame!==null||!canContinue(g))return;
+    gestureFrame=requestAnimationFrame(now=>{
+      gestureFrame=null;
+      if(gesture!==g||!ownerStillValid(g)){stop();return;}
       if(now-g.lastMove<idle){g.lastFrame=now;schedule(g);return;}
       const elapsed=Math.max(0,Math.min(32,now-Math.max(g.lastFrame,g.lastMove+idle)));
       g.lastFrame=now;
-      write(g,g.direction*(reduced.matches?reducedSpeed:speed)*elapsed/1000);
+      const rate=reduced.matches?horizontalReducedSpeed:horizontalSpeed;
+      write(g,g.direction*rate*elapsed/1000);
       schedule(g);
     });
   }
-  document.addEventListener('touchstart',event=>{
-    stop();
-    if(event.touches.length!==1||!(event.target instanceof Element))return;
-    if(event.target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-independent-horizontal-scroll]')||String(window.getSelection()||''))return;
-    const t=event.touches[0];
-    if(t.clientX<=edge||t.clientX>=window.innerWidth-edge)return;
-    const owner=scrollOwner(event.target);
-    if(!owner||limit(owner)<=0)return;
-    gesture={origin:event.target,owner,id:t.identifier,x:t.clientX,y:t.clientY,
-      extreme:t.clientY,applied:t.clientY,direction:0,recognized:false,position:owner.scrollTop,lastMove:0,lastFrame:0};
-  },{passive:true});
-  document.addEventListener('touchmove',event=>{
-    const g=gesture;
-    if(!g||event.touches.length!==1||!valid(g)){stop();return;}
-    const t=event.touches[0];if(t.identifier!==g.id){stop();return;}
-    const dy=t.clientY-g.y,dx=t.clientX-g.x;
-    if(!g.recognized){
-      if(Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*ratio){stop();return;}
-      if(Math.abs(dy)<threshold||Math.abs(dy)<Math.abs(dx)*ratio)return;
-      if(!event.cancelable){stop();return;}
-      g.recognized=true;g.direction=dy<0?1:-1;
-      g.owner.classList.add('nav55-gesture-active');
-      // Freeze any explicit smooth scroll at the exact current position.
-      g.owner.scrollTo({top:g.owner.scrollTop,behavior:'instant'});
-      g.position=g.owner.scrollTop;
-    }
-    if(!event.cancelable){stop();return;}
-    event.preventDefault();
-    stopFrame();g.lastMove=g.lastFrame=performance.now();
-    const retreat=g.direction*(t.clientY-g.extreme);
-    if(retreat>=reverse){g.direction=-g.direction;g.applied=g.extreme;}
-    else if(retreat>0){schedule(g);return;}
-    const delta=g.applied-t.clientY;
-    g.applied=g.extreme=t.clientY;
-    write(g,delta);schedule(g);
-  },{passive:false});
-  document.addEventListener('touchend',event=>{
-    const recognized=gesture?.recognized;
-    stop();
-    if(recognized&&event.cancelable)event.preventDefault();
-  },{passive:false});
-  document.addEventListener('touchcancel',stop,{passive:true});
-  for(const name of ['click','keydown','wheel','change','toggle'])document.addEventListener(name,stop,{capture:true,passive:true});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-  window.addEventListener('pagehide',stop);
-  window.addEventListener('blur',stop);
-  window.addEventListener('resize',stop);
-  // A hidden slide or closed dialog must immediately release its own scroll.
-  new MutationObserver(()=>{if(gesture&&!valid(gesture))stop();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open','inert']});
+
+const protectedSurface='input,textarea,select,[contenteditable]:not([contenteditable="false"]),.table-wrap,[data-independent-horizontal-scroll]';
+window.addEventListener('touchstart',e=>{
+ stop();suppress=false;
+ if(e.touches.length!==1||!(e.target instanceof Element)||e.target.closest(protectedSurface)||keyboardOpen())return;
+ const t=e.touches[0], rootCSS=getComputedStyle(document.documentElement);
+ const left=edge+(parseFloat(rootCSS.getPropertyValue('--nav-ref01-safe-left'))||0);
+ const right=edge+(parseFloat(rootCSS.getPropertyValue('--nav-ref01-safe-right'))||0);
+ if(t.clientX<=left||t.clientX>=innerWidth-right)return;
+ const xOwner=scrollOwner(e.target,'x'),yOwner=scrollOwner(e.target,'y');
+ const owner=yOwner&&scrollLimit(yOwner)>0?yOwner:xOwner;
+ if(!owner)return;
+ gesture={origin:e.target,owner,xOwner,yOwner,axis:null,id:t.identifier,x:t.clientX,y:t.clientY,extremeY:t.clientY,direction:0,recognized:false,position:owner.scrollTop,lastTime:0,lastMoveTime:0,lastAppliedY:t.clientY,retreatPeak:0,holdDelay:gestureHoldMs,sampleY:t.clientY,sampleTime:0,sampleDirection:0,sampleSpeed:0,contactTime:performance.now(),velocity:0,didHold:false,released:false};
+},{capture:true,passive:false});
+function horizontalMotion(g,x,event){
+ if(!g.recognized){
+  if(String(window.getSelection()||'')||!g.xOwner||!marked.has(g.xOwner)||!eligibleX(g.xOwner)){stop();return;}
+  if(!event.cancelable){stop();return;}
+  g.axis='x';g.owner=g.xOwner;g.applied=g.extreme=g.x;g.direction=x>g.x?1:-1;
+  g.recognized=true;suppress=true;g.owner.classList.add(activeClass);
+  place(g.owner,'x',read(g.owner,'x'));g.position=read(g.owner,'x');
+ }
+ if(!event.cancelable){stop();return;}
+ event.preventDefault();
+ if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;
+ if(Math.abs(x-g.extreme)>=1)g.lastMove=g.lastFrame=performance.now();
+ const retreat=g.direction*(g.extreme-x);
+ if(retreat>=reverse){g.direction=-g.direction;g.applied=g.extreme;}
+ else if(retreat>0){schedule(g);return;}
+ const delta=x-g.applied;
+ g.applied=g.extreme=x;write(g,delta);schedule(g);
+}
+function routeMotion(g,x,y,e,fromPointer){
+ if(gesture!==g||g.released||!ownerStillValid(g)||keyboardOpen()){stop();return;}
+ if(g.axis==='x'){if(!fromPointer)horizontalMotion(g,x,e);return;}
+ if(g.axis==='y'){handleMotion(g,x,y,e);return;}
+ const dx=x-g.x,dy=y-g.y;
+ if(Math.abs(dx)>=horizontalThreshold&&Math.abs(dx)>Math.abs(dy)*ratio){
+   if(!fromPointer)horizontalMotion(g,x,e);return;
+ }
+ if(!g.yOwner||scrollLimit(g.yOwner)<=0)return;
+ // Let the original vertical handler collect even subthreshold samples,
+ // exactly as r54 does. Only lock the axis after recognition.
+ g.owner=g.yOwner;
+ handleMotion(g,x,y,e);
+ if(gesture===g&&g.recognized)g.axis='y';
+}
+window.addEventListener('pointermove',e=>{const g=gesture;if(g&&e.pointerType==='touch'&&e.isPrimary&&e.cancelable)routeMotion(g,e.clientX,e.clientY,e,true);},{capture:true,passive:false});
+document.addEventListener('pointercancel',e=>{if(e.pointerType==='touch'&&e.isPrimary)stop();},{passive:true});
+document.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&e.isPrimary&&gesture?.recognized){if(gesture.axis==='x')stop();else finishContact(gesture);}},{passive:true});
+window.addEventListener('touchmove',e=>{
+ const g=gesture;if(!g)return;
+ if(e.touches.length!==1||!ownerStillValid(g)||keyboardOpen()){stop();return;}
+ const t=e.touches[0];if(t.identifier!==g.id){stop();return;}
+ routeMotion(g,t.clientX,t.clientY,e,false);
+},{capture:true,passive:false});
+document.addEventListener('touchend',e=>{const g=gesture,recognized=g?.recognized||suppress;if(g&&!g.released){if(g.axis==='x')stop();else finishContact(g);}if(recognized&&e.cancelable)e.preventDefault();},{passive:false});
+document.addEventListener('touchcancel',stop,{passive:true});
+document.addEventListener('contextmenu',e=>{if(gesture?.recognized&&e.cancelable)e.preventDefault();},{capture:true});
+document.addEventListener('click',e=>{if(suppress&&e.detail!==0&&(e.sourceCapabilities?.firesTouchEvents||e.pointerType==='touch')){e.preventDefault();e.stopImmediatePropagation();suppress=false;return;}stop();},true);
+document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Enter',' ','Escape','Tab'].includes(e.key))stop();},true);
+document.addEventListener('focusin',stop,true);
+window.addEventListener('wheel',stop,{passive:true,capture:true});
+document.addEventListener('toggle',stop,true);
+document.addEventListener('change',stop,true);
+function onResize(){observeKeyboard(document.activeElement);if(gesture&&(keyboardOpen()||!ownerStillValid(gesture)))stop();refreshSurfaces();}
+window.visualViewport?.addEventListener('resize',onResize,{passive:true});
+window.addEventListener('resize',onResize,{passive:true});
+window.addEventListener('load',refreshSurfaces,{once:true});
+document.addEventListener('toggle',refreshSurfaces,true);
+if(document.fonts?.ready)document.fonts.ready.then(refreshSurfaces);
+const cleanClass=s=>String(s||'').split(/\s+/).filter(v=>v&&v!==xClass&&v!==activeClass).sort().join(' ');
+new MutationObserver(records=>{
+ if(gesture&&!ownerStillValid(gesture))stop();
+ if(records.some(r=>r.type!=='attributes'||r.attributeName!=='class'||cleanClass(r.oldValue)!==cleanClass(r.target.getAttribute('class'))))refreshSurfaces();
+}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden','open','inert','style']});
+window.addEventListener('pagehide',stop);
+window.addEventListener('blur',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+refreshSurfaces();
 })();
 </script>
 </body>
